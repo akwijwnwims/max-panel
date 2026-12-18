@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-accent="vermelho">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta name="description" content="MAX PANEL: painel visual demonstrativo. Não interage com nenhum jogo.">
+  <title>MAX PANEL</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d0f'/%3E%3Cpath d='M6 24V8l10 10L26 8v16' fill='none' stroke='%23e0272b' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <span class="chip" id="hudFps" hidden>-- <b>FPS</b></span>
+    <span class="chip" id="hudClock" hidden>--:--:--</span>
+  </div>
+
+  <section class="panel" id="panel" aria-label="MAX PANEL">
+    <header class="bar" id="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 18V6l8 8 8-8v12"/></svg>
+        </span>
+        <h1>MAX PANEL</h1>
+      </div>
+
+      <div class="status" id="status" role="status" title="Opções ativas">
+        <i class="dot"></i><span id="statusText">Em espera</span>
+      </div>
+
+      <div class="bar-actions">
+        <button class="ico" id="btnSettings" type="button" aria-label="Abrir configurações">
+          <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+        <button class="ico" id="btnMin" type="button" aria-label="Minimizar painel" aria-expanded="true">
+          <svg class="i-min" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+          <svg class="i-max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+        </button>
+        <button class="ico ico-close" id="btnClose" type="button" aria-label="Fechar painel">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="body" id="body">
+      <nav class="rail" id="rail" role="tablist" aria-orientation="vertical" aria-label="Categorias"></nav>
+      <section class="content" id="content" role="tabpanel" tabindex="-1"></section>
+    </div>
+
+    <footer class="foot" id="foot">Demonstração visual. Não interage com nenhum jogo.</footer>
+  </section>
+
+  <button class="fab" id="fab" type="button" aria-label="Abrir MAX PANEL">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6l8 8 8-8v12"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="probe" id="probe" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
